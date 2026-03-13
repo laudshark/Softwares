@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop POS Operation Guide</title>
+  <style>
+    :root {
+      --ink: #102a43;
+      --muted: #486581;
+      --line: #d9e2ec;
+      --panel: #f8fbfd;
+      --brand: #0d5e86;
+      --brand-2: #1cb5bd;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background: #eef5f7;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 42px 54px 64px;
+    }
+
+    .hero {
+      padding: 28px 32px;
+      border-radius: 24px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #053b51 0%, var(--brand) 52%, var(--brand-2) 100%);
+      margin-bottom: 32px;
+      box-shadow: 0 24px 50px rgba(5, 59, 81, 0.18);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 16px;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    h2 {
+      margin-top: 34px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 25px;
+    }
+
+    h3 {
+      margin-top: 24px;
+      font-size: 19px;
+    }
+
+    p {
+      margin: 12px 0;
+    }
+
+    ul, ol {
+      margin: 12px 0 18px 22px;
+      padding: 0;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f0f4f8;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #243b53;
+      font-size: 0.95em;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px 20px;
+      border-radius: 14px;
+      overflow: hidden;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    figure {
+      margin: 20px 0 28px;
+      page-break-inside: avoid;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(16, 42, 67, 0.12);
+      background: #ffffff;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .footer-note {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @page {
+      margin: 18mm 14mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>Shop POS Operation Guide</h1>
+      <p>Daily operating guide for staff, cashiers, store managers, and administrators using the current Shop POS build.</p>
+    </section>
+    <h1>Shop POS Operation Guide</h1>
+<p>This document is the day-to-day operating guide for <code>Shop POS</code>. It is intended for owners, administrators, cashiers, and store staff who use the software in daily business operations.</p>
+<h2>1. Purpose Of This Guide</h2>
+<p>Use this guide to understand how to:</p>
+<ul>
+<li>sign in and move around the system</li>
+<li>set up the basic operating records</li>
+<li>record purchases, sales, expenses, and stock movements</li>
+<li>monitor activity from the dashboard and reports</li>
+<li>run backups and restore business data when necessary</li>
+</ul>
+<p>This is an operations guide, not an installation or developer guide.</p>
+<h2>2. Starting The Software</h2>
+<ol>
+<li>Open the application in the browser or desktop runtime.</li>
+<li>Go to the login screen.</li>
+<li>Enter your assigned username and password.</li>
+<li>Click <code>Login</code>.</li>
+</ol>
+<p>If this is a brand-new deployment and no owner account exists yet, the system will open the business registration flow first.</p>
+<h3>Login Screen</h3>
+<figure><img src="screenshots/login-screen.png" alt="Login screen"><figcaption>Login screen</figcaption></figure>
+<h2>3. Main Navigation</h2>
+<p>The sidebar is the primary navigation area. Most daily work happens from these modules:</p>
+<ul>
+<li><code>Dashboard</code></li>
+<li><code>Products</code></li>
+<li><code>Contacts</code></li>
+<li><code>Purchases</code></li>
+<li><code>Sales</code></li>
+<li><code>Stock Transfers</code></li>
+<li><code>Stock Adjustments</code></li>
+<li><code>Expenses</code></li>
+<li><code>Reports</code></li>
+<li><code>Business Settings</code></li>
+</ul>
+<p>The sidebar footer also includes <code>Recovery Tools</code> for backup and restore.</p>
+<h2>4. Dashboard</h2>
+<p>The dashboard gives a fast overview of business activity. Use it to check:</p>
+<ul>
+<li>total sales</li>
+<li>net figures</li>
+<li>due amounts</li>
+<li>returns</li>
+<li>purchases</li>
+<li>expenses</li>
+<li>alerts and summary tables further down the page</li>
+</ul>
+<p>The dashboard is best used as a quick control panel, not as the final accounting report.</p>
+<h3>Dashboard Screen</h3>
+<figure><img src="screenshots/dashboard-home.png" alt="Dashboard home"><figcaption>Dashboard home</figcaption></figure>
+<h2>5. Product Management</h2>
+<p>Before entering transactions, make sure products exist.</p>
+<p>Typical product workflow:</p>
+<ol>
+<li>Open <code>Products</code>.</li>
+<li>Create categories, brands, units, and tax settings if required.</li>
+<li>Add products manually or import them.</li>
+<li>Review product list details before using them in purchases or sales.</li>
+</ol>
+<p>Use products to maintain:</p>
+<ul>
+<li>item names</li>
+<li>SKUs</li>
+<li>stock units</li>
+<li>selling prices</li>
+<li>purchase prices</li>
+<li>tax behavior</li>
+</ul>
+<h3>Product List Screen</h3>
+<figure><img src="screenshots/products-list.png" alt="Products list"><figcaption>Products list</figcaption></figure>
+<h2>6. Contacts</h2>
+<p>Contacts are the people or businesses you buy from or sell to.</p>
+<p>Use the <code>Contacts</code> module to maintain:</p>
+<ul>
+<li>customers</li>
+<li>suppliers</li>
+<li>walk-in contacts</li>
+<li>mobile numbers and address details</li>
+<li>customer groups if used</li>
+</ul>
+<p>Recommended practice:</p>
+<ul>
+<li>create suppliers before recording purchases</li>
+<li>create customers before recording credit sales or detailed invoices</li>
+</ul>
+<h2>7. Purchases</h2>
+<p>Use <code>Purchases</code> when stock is coming into the business.</p>
+<p>Purchase workflow:</p>
+<ol>
+<li>Open <code>Purchases</code>.</li>
+<li>Choose the supplier.</li>
+<li>Add products and quantities.</li>
+<li>Confirm rates, tax, discount, and due status.</li>
+<li>Save the purchase.</li>
+</ol>
+<p>Related modules:</p>
+<ul>
+<li><code>Purchase Order</code></li>
+<li><code>Purchase Requisition</code></li>
+<li><code>Purchase Return</code></li>
+</ul>
+<p>Use purchase orders and requisitions when the business wants approval or request steps before actual purchase entry.</p>
+<h2>8. Sales And POS</h2>
+<p>Use <code>Sales</code> or POS screens to record customer transactions.</p>
+<p>Typical sales workflow:</p>
+<ol>
+<li>Open the sales or POS module.</li>
+<li>Select the customer if needed.</li>
+<li>Add products.</li>
+<li>Confirm quantity, rate, discount, and tax.</li>
+<li>Select payment details.</li>
+<li>Finalize and save.</li>
+</ol>
+<p>Related sales functions:</p>
+<ul>
+<li><code>Sales Orders</code></li>
+<li><code>Quotations</code></li>
+<li><code>Sell Return</code></li>
+<li>shipment-oriented sales views where enabled</li>
+</ul>
+<p>Use quotations for price offers and sales orders when the business wants pre-sale approval before final sale.</p>
+<h2>9. Stock Transfers</h2>
+<p>Use stock transfers when moving items between business locations.</p>
+<p>Recommended workflow:</p>
+<ol>
+<li>Open <code>Stock Transfers</code>.</li>
+<li>Select the source location.</li>
+<li>Select the destination location.</li>
+<li>Add items and quantities.</li>
+<li>Save and confirm transfer status as required.</li>
+</ol>
+<p>Only use stock transfer for location-to-location movement. Do not use it for stock corrections.</p>
+<h2>10. Stock Adjustments</h2>
+<p>Use stock adjustments for stock corrections such as:</p>
+<ul>
+<li>damaged goods</li>
+<li>expired goods</li>
+<li>shrinkage</li>
+<li>count corrections after stock checks</li>
+</ul>
+<p>Recommended workflow:</p>
+<ol>
+<li>Open <code>Stock Adjustments</code>.</li>
+<li>Select the location.</li>
+<li>Add the affected product and quantity.</li>
+<li>Choose the adjustment reason where applicable.</li>
+<li>Save the adjustment.</li>
+</ol>
+<p>Use this module carefully because it directly changes stock levels.</p>
+<h2>11. Expenses</h2>
+<p>Use <code>Expenses</code> to record operating costs that are not purchases of stock.</p>
+<p>Examples:</p>
+<ul>
+<li>transport</li>
+<li>utilities</li>
+<li>maintenance</li>
+<li>petty cash spending</li>
+<li>administrative costs</li>
+</ul>
+<p>Good practice:</p>
+<ul>
+<li>create expense categories first</li>
+<li>record expenses regularly instead of batching too late</li>
+<li>attach notes or references when needed</li>
+</ul>
+<h2>12. Reports</h2>
+<p>Use <code>Reports</code> to review business performance and audit activity.</p>
+<p>Common report uses:</p>
+<ul>
+<li>compare purchases and sales</li>
+<li>review customer and supplier balances</li>
+<li>inspect stock behavior</li>
+<li>analyze expenses</li>
+<li>monitor returns and due payments</li>
+</ul>
+<p>Use reports for verification and follow-up, especially before making management decisions.</p>
+<h2>13. Business Settings</h2>
+<p>Business settings control the operational identity and behavior of the software.</p>
+<p>From <code>Business Settings</code>, administrators can manage:</p>
+<ul>
+<li>business details</li>
+<li>logo</li>
+<li>theme color</li>
+<li>date and currency settings</li>
+<li>invoice and tax preferences</li>
+<li>module-related configuration</li>
+</ul>
+<p>This build also supports color schemes and uses the uploaded business logo on the sidebar and login page.</p>
+<h3>Business Settings Screen</h3>
+<figure><img src="screenshots/business-settings.png" alt="Business settings"><figcaption>Business settings</figcaption></figure>
+<h2>14. Backup And Restore</h2>
+<p>Always keep recent backups of the business data.</p>
+<p>In this build, backup and restore are available from the sidebar <code>Recovery Tools</code> section.</p>
+<h3>Create Backup</h3>
+<p>Use <code>Create Backup</code>:</p>
+<ul>
+<li>before major changes</li>
+<li>before bulk imports</li>
+<li>before software updates</li>
+<li>before testing risky settings</li>
+</ul>
+<h3>Restore</h3>
+<p>Use <code>Restore</code> only when you need to recover previous business data.</p>
+<p>In this desktop-oriented build, restore covers:</p>
+<ul>
+<li>the SQLite database</li>
+<li>uploaded files</li>
+<li>custom views where present</li>
+</ul>
+<h3>Backup Manager Screen</h3>
+<figure><img src="screenshots/backup-manager.png" alt="Backup manager"><figcaption>Backup manager</figcaption></figure>
+<h2>15. Recommended Daily Routine</h2>
+<p>Suggested daily workflow for an owner or store manager:</p>
+<ol>
+<li>Log in and review the dashboard.</li>
+<li>Check stock alerts and due figures.</li>
+<li>Record purchases and expenses promptly.</li>
+<li>Process sales and payment activity during the day.</li>
+<li>Review reports or summaries before close of business.</li>
+<li>Create a backup at the end of the day or before major changes.</li>
+</ol>
+<h2>16. Recommended Weekly Checks</h2>
+<p>At least once a week:</p>
+<ul>
+<li>review stock adjustments</li>
+<li>review transfers between locations</li>
+<li>check supplier and customer balances</li>
+<li>confirm expense entries are complete</li>
+<li>export or review reports for management</li>
+<li>confirm backups are present and usable</li>
+</ul>
+<h2>17. Good Operating Practices</h2>
+<ul>
+<li>Use the correct module for each transaction type.</li>
+<li>Do not use stock adjustment when a purchase or sale is the real transaction.</li>
+<li>Keep products, contacts, and categories tidy.</li>
+<li>Restrict settings and restore access to trusted administrators.</li>
+<li>Back up before bulk imports or configuration changes.</li>
+</ul>
+<h2>18. Troubleshooting Basics</h2>
+<p>If a screen looks outdated or styling does not refresh:</p>
+<ul>
+<li>reload the page</li>
+<li>use a hard refresh if needed</li>
+</ul>
+<p>If a report or list looks empty:</p>
+<ul>
+<li>check the selected date range</li>
+<li>confirm the transaction was saved in the correct module</li>
+<li>confirm the correct business location or contact filters are selected</li>
+</ul>
+<p>If something goes badly wrong with data:</p>
+<ul>
+<li>stop entering more transactions</li>
+<li>create a fresh backup if appropriate</li>
+<li>use the restore tools only after confirming which backup should be restored</li>
+</ul>
+<h2>19. Guide Scope</h2>
+<p>This guide covers normal operation of the current <code>Shop POS</code> build.</p>
+<p>For developer, deployment, branding, desktop bootstrap, and customization notes, use the separate technical/customized guide already created for this repository.</p>
+    <p class="footer-note">Generated from <code>docs/operation-guide.md</code> for this repository build.</p>
+  </main>
+</body>
+</html>

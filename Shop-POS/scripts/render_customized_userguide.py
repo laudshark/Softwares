@@ -1,13 +1,12 @@
 from __future__ import annotations
 
+import argparse
 from html import escape
 from pathlib import Path
 import re
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKDOWN_PATH = ROOT / "docs" / "customized-userguide.md"
-HTML_PATH = ROOT / "docs" / "customized-userguide.html"
 
 
 def convert_inline(text: str) -> str:
@@ -101,13 +100,13 @@ def render_markdown(markdown: str) -> str:
     return "\n".join(parts)
 
 
-def build_html(body: str) -> str:
+def build_html(body: str, title: str, subtitle: str, source_label: str) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shop POS Customized User Guide</title>
+  <title>{escape(title)}</title>
   <style>
     :root {{
       --ink: #102a43;
@@ -268,23 +267,52 @@ def build_html(body: str) -> str:
 <body>
   <main class="page">
     <section class="hero">
-      <h1>Shop POS Customized User Guide</h1>
-      <p>Desktop-ready SQLite build, Diaba Technologies branding, updated onboarding, recovery tools, current UI screenshots.</p>
+      <h1>{escape(title)}</h1>
+      <p>{escape(subtitle)}</p>
     </section>
     {body}
-    <p class="footer-note">Generated from <code>docs/customized-userguide.md</code> for this repository build.</p>
+    <p class="footer-note">Generated from <code>{escape(source_label)}</code> for this repository build.</p>
   </main>
 </body>
 </html>
 """
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--input",
+        default="docs/customized-userguide.md",
+        help="Input markdown path relative to repo root.",
+    )
+    parser.add_argument(
+        "--output",
+        default="docs/customized-userguide.html",
+        help="Output HTML path relative to repo root.",
+    )
+    parser.add_argument(
+        "--title",
+        default="Shop POS Customized User Guide",
+        help="Document title shown in HTML/PDF output.",
+    )
+    parser.add_argument(
+        "--subtitle",
+        default="Desktop-ready SQLite build, Diaba Technologies branding, updated onboarding, recovery tools, current UI screenshots.",
+        help="Short subtitle shown on the cover section.",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
-    markdown = MARKDOWN_PATH.read_text(encoding="utf-8")
+    args = parse_args()
+    markdown_path = ROOT / args.input
+    html_path = ROOT / args.output
+
+    markdown = markdown_path.read_text(encoding="utf-8")
     body = render_markdown(markdown)
-    html = build_html(body)
-    HTML_PATH.write_text(html, encoding="utf-8")
-    print(f"Wrote {HTML_PATH}")
+    html = build_html(body, args.title, args.subtitle, args.input)
+    html_path.write_text(html, encoding="utf-8")
+    print(f"Wrote {html_path}")
 
 
 if __name__ == "__main__":
