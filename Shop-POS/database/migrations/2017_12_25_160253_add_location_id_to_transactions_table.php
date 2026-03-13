@@ -1,0 +1,39 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::table('transactions', function (Blueprint $table) {
+            if (\App\Support\SqliteMigration::isSqlite()) {
+                $table->integer('location_id')->unsigned()->nullable()->after('business_id');
+            } else {
+                $table->integer('location_id')->unsigned()->after('business_id');
+            }
+            $table->foreign('location_id')->references('id')->on('business_locations');
+
+            $table->index('location_id');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::table('transactions', function (Blueprint $table) {
+            $table->dropColumn('location_id');
+        });
+    }
+};

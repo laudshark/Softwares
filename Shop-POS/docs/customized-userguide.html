@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop POS Customized User Guide</title>
+  <style>
+    :root {
+      --ink: #102a43;
+      --muted: #486581;
+      --line: #d9e2ec;
+      --panel: #f8fbfd;
+      --brand: #0d5e86;
+      --brand-2: #1cb5bd;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background: #eef5f7;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 42px 54px 64px;
+    }
+
+    .hero {
+      padding: 28px 32px;
+      border-radius: 24px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #053b51 0%, var(--brand) 52%, var(--brand-2) 100%);
+      margin-bottom: 32px;
+      box-shadow: 0 24px 50px rgba(5, 59, 81, 0.18);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 16px;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    h2 {
+      margin-top: 34px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 25px;
+    }
+
+    h3 {
+      margin-top: 24px;
+      font-size: 19px;
+    }
+
+    p {
+      margin: 12px 0;
+    }
+
+    ul, ol {
+      margin: 12px 0 18px 22px;
+      padding: 0;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f0f4f8;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #243b53;
+      font-size: 0.95em;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px 20px;
+      border-radius: 14px;
+      overflow: hidden;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    figure {
+      margin: 20px 0 28px;
+      page-break-inside: avoid;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(16, 42, 67, 0.12);
+      background: #ffffff;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .footer-note {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @page {
+      margin: 18mm 14mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>Shop POS Customized User Guide</h1>
+      <p>Desktop-ready SQLite build, Diaba Technologies branding, updated onboarding, recovery tools, current UI screenshots.</p>
+    </section>
+    <h1>Shop POS Customized User Guide</h1>
+<p>This guide is based on the original project guide files shipped with the software:</p>
+<ul>
+<li><code>readme.md</code></li>
+<li><code>readme.pdf</code></li>
+<li><code>quick-getting-started-documentation-to-ultimatePOS.pdf</code></li>
+</ul>
+<p>It has been updated to reflect the current customized build in this repository.</p>
+<h2>1. Product Identity</h2>
+<ul>
+<li>Product name: <code>Shop POS</code></li>
+<li>Branding credit: <code>Diaba Technologies</code></li>
+<li>Footer version label: <code>V1.1.0</code></li>
+<li>Framework base: Laravel 9 / PHP 8</li>
+</ul>
+<h2>2. What Is Different In This Customized Build</h2>
+<p>This build is not a stock UltimatePOS package. The following customizations are already part of the software:</p>
+<ul>
+<li>SQLite support was added for desktop-style deployment.</li>
+<li>A desktop bootstrap route was added for preconfigured setups.</li>
+<li>First-run now forces business and owner account creation before normal login.</li>
+<li>Branding was changed from the original product identity to <code>Shop POS</code>.</li>
+<li>Footer credits now display <code>Diaba Technologies</code>.</li>
+<li>The login page, sidebar, and shared branding now use the uploaded business logo when available.</li>
+<li>Additional theme color presets were added.</li>
+<li>Main action buttons now follow the selected color scheme.</li>
+<li>The dashboard layout was restyled.</li>
+<li>Backup and restore were adapted for the SQLite desktop build.</li>
+<li>Core SQLite compatibility fixes were applied across sells, purchases, stock, expenses, reports, settings, and notifications.</li>
+<li>A sample data seeding command was added for live testing and demos.</li>
+</ul>
+<h2>3. System Requirements</h2>
+<p>Minimum application/runtime requirements from the project:</p>
+<ul>
+<li>PHP <code>^8.0</code></li>
+<li>Composer dependencies already installed</li>
+<li>Writable <code>storage</code> and <code>bootstrap/cache</code></li>
+<li>For desktop SQLite mode:</li>
+<li><code>DB_CONNECTION=sqlite</code></li>
+<li>a writable SQLite file path such as <code>database/database.sqlite</code></li>
+<li><code>ext-zip</code> should be enabled for ZIP and <code>.xlsx</code> workflows</li>
+</ul>
+<h2>4. Deployment Modes</h2>
+<h3>A. Desktop / SQLite Mode</h3>
+<p>Use this when packaging or running the app as a desktop-style single-site deployment.</p>
+<p>Recommended <code>.env</code> values:</p>
+<pre><code>
+APP_NAME=&quot;Shop POS&quot;
+DB_CONNECTION=sqlite
+DB_DATABASE=database/database.sqlite
+DESKTOP_AUTO_SETUP=true
+BACKUP_DISK=backups
+</code></pre>
+<p>Behavior in this mode:</p>
+<ul>
+<li>Opening <code>/desktop/setup</code> initializes the application automatically.</li>
+<li>The setup process clears config/cache, runs <code>migrate:fresh</code>, then <code>db:seed</code>.</li>
+<li>After initialization, the user is redirected to the business/owner registration flow.</li>
+<li>The SQLite database file is created automatically if it does not already exist.</li>
+</ul>
+<h3>B. Standard Install Flow</h3>
+<p>If you are not using the desktop bootstrap path:</p>
+<ul>
+<li>The installer can write <code>.env</code> automatically.</li>
+<li>SQLite is available as a database option.</li>
+<li>After install, the app redirects into first-run business registration instead of stopping at a separate success page.</li>
+</ul>
+<h2>5. First-Time Setup</h2>
+<p>On a fresh system:</p>
+<ol>
+<li>Open the application.</li>
+<li>If desktop auto setup is enabled, complete initialization from <code>/desktop/setup</code>.</li>
+<li>Fill in the business registration form at <code>/business/register</code>.</li>
+<li>Create the owner/administrator account.</li>
+<li>After the first user is created, normal login and dashboard access become available.</li>
+</ol>
+<p>Important behavior:</p>
+<ul>
+<li>If the app is installed but no users exist, login routes redirect to the business registration flow.</li>
+<li>This protects the first-run onboarding path and prevents a dead-end login screen.</li>
+</ul>
+<h2>6. Branding And Appearance</h2>
+<p>This build uses custom branding behavior:</p>
+<ul>
+<li><code>Shop POS</code> is the visible application name.</li>
+<li>Footer credit reads <code>Diaba Technologies</code>.</li>
+<li>Footer display version is <code>V1.1.0</code>.</li>
+<li>The sidebar and login page use the uploaded business logo first.</li>
+<li>If no business logo is stored, the bundled Diaba fallback assets are used.</li>
+</ul>
+<h3>Available Theme Presets</h3>
+<p>The Business Settings screen includes these theme presets:</p>
+<ul>
+<li>Blue Tide</li>
+<li>Royal Pulse</li>
+<li>Forest Ledger</li>
+<li>Crimson Trade</li>
+<li>Amber Market</li>
+<li>Copper Shift</li>
+<li>Skyline</li>
+</ul>
+<p>Theme presets affect:</p>
+<ul>
+<li>Sidebar accents</li>
+<li>Main action buttons</li>
+<li>Selected dashboard accents</li>
+</ul>
+<h2>7. Dashboard Notes</h2>
+<p>The dashboard in this build was redesigned and optimized:</p>
+<ul>
+<li>top section layout was customized</li>
+<li>lower widgets load progressively to reduce first-paint overhead</li>
+<li>styling is aligned with the selected theme color</li>
+</ul>
+<p>This is mainly a UI and loading-flow improvement. Core business numbers still come from the original dashboard logic.</p>
+<h2>8. Sidebar Recovery Tools</h2>
+<p>The bottom of the sidebar includes a <code>Recovery Tools</code> section with:</p>
+<ul>
+<li><code>Create Backup</code></li>
+<li><code>Restore</code></li>
+</ul>
+<h3>Backup</h3>
+<ul>
+<li>Uses the built-in backup manager</li>
+<li>Creates ZIP archives through the existing Laravel backup package</li>
+<li>Stores backups on the configured <code>backups</code> disk</li>
+<li>Current local storage path is <code>storage/app/backups</code></li>
+</ul>
+<h3>Restore</h3>
+<p>In this desktop SQLite build, restore is scoped to practical business data recovery:</p>
+<ul>
+<li>SQLite database</li>
+<li><code>public/uploads</code></li>
+<li><code>custom_views</code> if present</li>
+</ul>
+<p>Restore does not replace application source code or <code>.env</code>.</p>
+<h2>9. Imports</h2>
+<p>Import-related changes in this build:</p>
+<ul>
+<li>false ZIP-extension warnings on import pages were removed</li>
+<li>ZIP support was also enabled in the local XAMPP PHP runtime for <code>.xlsx</code> and archive workflows</li>
+</ul>
+<p>If import fails in another environment, confirm that the PHP ZIP extension is enabled there as well.</p>
+<h2>10. Core Modules Confirmed Working In This Build</h2>
+<p>The following modules were smoke-tested with live sample data and returned normal page responses:</p>
+<ul>
+<li>Dashboard</li>
+<li>Products</li>
+<li>Contacts</li>
+<li>Purchases</li>
+<li>Purchase Orders</li>
+<li>Purchase Requisitions</li>
+<li>Sales</li>
+<li>Sales Orders</li>
+<li>Quotations</li>
+<li>Stock Transfers</li>
+<li>Stock Adjustments</li>
+<li>Expenses</li>
+<li>Settings</li>
+<li>Main Reports</li>
+<li>Payment Account routes</li>
+<li>Notifications</li>
+</ul>
+<p>In addition, their main AJAX/DataTable feeds were checked against SQLite and patched where needed.</p>
+<h2>11. Sample Data For Testing</h2>
+<p>A sample-data command was added for demos and validation:</p>
+<pre><code>
+php artisan pos:seedLiveSample --business=2
+</code></pre>
+<p>What it seeds:</p>
+<ul>
+<li>products</li>
+<li>contacts</li>
+<li>purchase requisition</li>
+<li>purchase order</li>
+<li>purchases</li>
+<li>sales order</li>
+<li>sales</li>
+<li>quotation</li>
+<li>stock transfer</li>
+<li>stock adjustment</li>
+<li>expense</li>
+</ul>
+<p>The command writes a marker to business common settings so it does not keep duplicating records on repeated runs.</p>
+<p>Use sample data only for testing, demos, training, or QA. Do not seed demo data into a live production database unless that is intentional.</p>
+<h2>12. Daily Operating Flow</h2>
+<p>Recommended basic flow for a normal user:</p>
+<ol>
+<li>Set up business information and upload your logo in Settings.</li>
+<li>Choose a preferred color scheme in Business Settings.</li>
+<li>Create products and contacts.</li>
+<li>Record purchases and expenses.</li>
+<li>Process sales from Sell/POS flows.</li>
+<li>Use stock transfer and stock adjustment modules when moving or correcting inventory.</li>
+<li>Review reports and dashboard summaries.</li>
+<li>Create regular backups from the sidebar recovery tools.</li>
+</ol>
+<h2>13. Desktop Build Notes</h2>
+<p>For a desktop-oriented deployment, the most important settings are:</p>
+<ul>
+<li>SQLite database</li>
+<li>writable <code>database/database.sqlite</code></li>
+<li><code>DESKTOP_AUTO_SETUP=true</code></li>
+<li>regular backups to <code>storage/app/backups</code></li>
+</ul>
+<p>This model is suitable for a single local deployment or a packaged desktop runtime where the app is preconfigured before the end user launches it.</p>
+<h2>14. Known Scope Of Restore</h2>
+<p>Restore in this build is intended for operational recovery, not full application rollback.</p>
+<p>It restores:</p>
+<ul>
+<li>database content</li>
+<li>uploaded files</li>
+<li>custom view overrides</li>
+</ul>
+<p>It does not automatically restore:</p>
+<ul>
+<li>source-code changes outside the archive scope</li>
+<li>the active <code>.env</code></li>
+<li>third-party dependencies</li>
+</ul>
+<h2>15. Administrator Notes</h2>
+<ul>
+<li>Keep the SQLite file writable.</li>
+<li>Keep <code>storage</code> writable.</li>
+<li>Run backups before major changes.</li>
+<li>Use the sample-data command only in test/demo environments.</li>
+<li>If you update the uploaded business logo, the login page and sidebar branding should reflect it automatically.</li>
+</ul>
+<h2>16. Original Reference Files</h2>
+<p>The original bundled references are still available in the project root:</p>
+<ul>
+<li><code>readme.md</code></li>
+<li><code>readme.pdf</code></li>
+<li><code>quick-getting-started-documentation-to-ultimatePOS.pdf</code></li>
+</ul>
+<p>This customized guide should be treated as the current reference for this repository build.</p>
+<h2>17. Current UI Screenshots</h2>
+<h3>Login Screen</h3>
+<figure><img src="screenshots/login-screen.png" alt="Login screen"><figcaption>Login screen</figcaption></figure>
+<h3>Dashboard</h3>
+<figure><img src="screenshots/dashboard-home.png" alt="Dashboard home"><figcaption>Dashboard home</figcaption></figure>
+<h3>Product List</h3>
+<figure><img src="screenshots/products-list.png" alt="Products list"><figcaption>Products list</figcaption></figure>
+<h3>Business Settings</h3>
+<figure><img src="screenshots/business-settings.png" alt="Business settings"><figcaption>Business settings</figcaption></figure>
+<h3>Backup Manager</h3>
+<figure><img src="screenshots/backup-manager.png" alt="Backup manager"><figcaption>Backup manager</figcaption></figure>
+    <p class="footer-note">Generated from <code>docs/customized-userguide.md</code> for this repository build.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="title">
+  <title>Diaba Technologies Mark</title>
+  <defs>
+    <linearGradient id="markBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#33bbff"/>
+      <stop offset="55%" stop-color="#0d7bc1"/>
+      <stop offset="100%" stop-color="#033d72"/>
+    </linearGradient>
+    <linearGradient id="markTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5bf2ef"/>
+      <stop offset="100%" stop-color="#18bcc8"/>
+    </linearGradient>
+    <linearGradient id="markDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d6ead"/>
+      <stop offset="100%" stop-color="#022d58"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="148" cy="134" rx="102" ry="42" transform="rotate(-18 148 134)" fill="none" stroke="url(#markDeep)" stroke-width="20" opacity="0.96"/>
+  <ellipse cx="154" cy="128" rx="106" ry="45" transform="rotate(-18 154 128)" fill="none" stroke="url(#markTeal)" stroke-width="14" opacity="0.98"/>
+
+  <g transform="translate(0 2)">
+    <text x="110" y="156" font-size="148" font-family="Arial Black, Arial, sans-serif" font-style="italic" fill="url(#markBlue)">D</text>
+    <path d="M116 99c36 -16 72 -13 96 8" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.92"/>
+  </g>
+
+  <g fill="none" stroke="url(#markBlue)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M210 70l22 -18h22"/>
+    <path d="M228 82l26 -30"/>
+    <path d="M220 100l28 -6h24"/>
+  </g>
+  <g fill="url(#markTeal)">
+    <circle cx="258" cy="52" r="11"/>
+    <circle cx="280" cy="84" r="11"/>
+    <circle cx="248" cy="102" r="11"/>
+  </g>
+</svg>

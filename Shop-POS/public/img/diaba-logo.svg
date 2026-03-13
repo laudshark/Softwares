@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="title">
+  <title>Diaba Technologies</title>
+  <defs>
+    <linearGradient id="logoBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#33bbff"/>
+      <stop offset="55%" stop-color="#0d7bc1"/>
+      <stop offset="100%" stop-color="#033d72"/>
+    </linearGradient>
+    <linearGradient id="logoTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5bf2ef"/>
+      <stop offset="100%" stop-color="#18bcc8"/>
+    </linearGradient>
+    <linearGradient id="logoDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d6ead"/>
+      <stop offset="100%" stop-color="#022d58"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(250 10)">
+    <ellipse cx="176" cy="134" rx="134" ry="54" transform="rotate(-18 176 134)" fill="none" stroke="url(#logoDeep)" stroke-width="26" opacity="0.96"/>
+    <ellipse cx="184" cy="126" rx="140" ry="58" transform="rotate(-18 184 126)" fill="none" stroke="url(#logoTeal)" stroke-width="18" opacity="0.98"/>
+
+    <text x="110" y="190" font-size="190" font-family="Arial Black, Arial, sans-serif" font-style="italic" fill="url(#logoBlue)">D</text>
+    <path d="M125 117c48 -20 95 -17 125 10" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.92"/>
+
+    <g fill="none" stroke="url(#logoBlue)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M284 66l28 -23h28"/>
+      <path d="M304 80l32 -38"/>
+      <path d="M292 104l34 -7h32"/>
+    </g>
+    <g fill="url(#logoTeal)">
+      <circle cx="344" cy="42" r="14"/>
+      <circle cx="358" cy="97" r="14"/>
+      <circle cx="320" cy="109" r="14"/>
+    </g>
+  </g>
+
+  <text x="450" y="325" text-anchor="middle" font-size="116" font-family="Arial Black, Arial, sans-serif" font-weight="800" letter-spacing="8" fill="url(#logoBlue)">DIABA</text>
+  <text x="450" y="382" text-anchor="middle" font-size="42" font-family="Arial, sans-serif" letter-spacing="16" fill="#8c9097">TECHNOLOGIES</text>
+</svg>
